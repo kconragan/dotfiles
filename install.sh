@@ -137,6 +137,50 @@ Linux)
       ln -sfn "$config_file" ~/.config/hypr/"$target_name"
     fi
   done
+
+  # Helix editor
+  echo " - Checking for helix..."
+  if ! command -v helix &>/dev/null; then
+    sudo pacman -S helix --noconfirm
+  fi
+  echo " - Setting up Helix..."
+  omarchy-install-helix 2>/dev/null || true
+  mkdir -p ~/.config/helix
+  ln -sfn "$DOTFILES_DIR/linux/helix/config.toml" ~/.config/helix/config.toml
+  if [ ! -f ~/.config/omarchy/current/theme/helix.toml ]; then
+    omarchy-theme-set-templates 2>/dev/null || true
+  fi
+
+  # MPD music daemon
+  echo " - Checking for mpd..."
+  if ! command -v mpd &>/dev/null; then
+    sudo pacman -S mpd --noconfirm
+  fi
+  echo " - Setting up mpd..."
+  mkdir -p ~/.config/mpd ~/.local/share/mpd/playlists ~/Music
+  ln -sfn "$DOTFILES_DIR/linux/mpd/mpd.conf" ~/.config/mpd/mpd.conf
+  systemctl --user enable --now mpd 2>/dev/null || true
+
+  # rmpc music player (AUR)
+  echo " - Checking for rmpc..."
+  if ! command -v rmpc &>/dev/null; then
+    yay -S rmpc --noconfirm
+  fi
+  echo " - Setting up rmpc..."
+  mkdir -p ~/.config/rmpc ~/.config/rmpc/themes ~/.config/rmpc/theme-switcher
+  ln -sfn "$DOTFILES_DIR/linux/rmpc/config.ron" ~/.config/rmpc/config.ron
+  ln -sfn "$DOTFILES_DIR/linux/rmpc/base-theme.ron" ~/.config/rmpc/base-theme.ron
+  ln -sfn "$DOTFILES_DIR/linux/rmpc/theme-switcher/on_song_change.sh" ~/.config/rmpc/theme-switcher/on_song_change.sh
+  chmod +x "$DOTFILES_DIR/linux/rmpc/theme-switcher/on_song_change.sh"
+
+  # herdr terminal workspace manager
+  echo " - Checking for herdr..."
+  if ! command -v herdr &>/dev/null; then
+    curl -fsSL https://herdr.dev/install.sh | sh
+  fi
+  echo " - Setting up herdr..."
+  mkdir -p ~/.config/herdr
+  ln -sfn "$DOTFILES_DIR/linux/herdr/config.toml" ~/.config/herdr/config.toml
   ;;
 
 *)
