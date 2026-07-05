@@ -2,6 +2,8 @@
 # GHOSTTY CONFIG (LINUX/OMARCHY)
 #------------------------------------------------------------------
 
+config-file = ~/.local/share/omarchy/config/ghostty/config
+
 # Use the same theme as macOS (Kanagawa Dragon inspired)
 background = #181616
 foreground = #c5c9c5
@@ -36,3 +38,5 @@ mouse-scroll-multiplier = 0.95
 
 # Launch Zsh by default (safest path on Omarchy)
 command = /usr/bin/zsh
+
+clipboard-paste-protection = false
