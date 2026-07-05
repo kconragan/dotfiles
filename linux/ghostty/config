@@ -2,7 +2,11 @@
 # GHOSTTY CONFIG (LINUX/OMARCHY)
 #------------------------------------------------------------------
 
-# Omarchy defaults (font, window, cursor, keybinds, performance)
+# Font declared first so it becomes the primary (font-family is additive;
+# Omarchy's config-file adds JetBrainsMono as fallback after this)
+font-family = "Iosevka Nerd Font Mono"
+
+# Omarchy defaults (window, cursor, keybinds, performance)
 config-file = ~/.local/share/omarchy/config/ghostty/config
 
 # Kanagawa Dragon colors (overrides Omarchy's default theme)
@@ -30,7 +34,8 @@ palette = 13=#938aa9
 palette = 14=#7aa89f
 palette = 15=#c5c9c5
 
-font-family = "Iosevka Nerd Font Mono"
-
 command = /usr/bin/zsh
 clipboard-paste-protection = false
+
+# Local overrides (font-size) — processed last so they win over Omarchy defaults
+config-file = ~/.config/ghostty/local.conf

@@ -64,6 +64,8 @@ Linux)
   echo " - Symlinking platform-specific configs..."
   link_config "$DOTFILES_DIR/linux/tmux/tmux.conf" ~/.tmux.conf.local
   link_config "$DOTFILES_DIR/linux/ghostty/config" ~/.config/ghostty/config
+  link_config "$DOTFILES_DIR/linux/ghostty/local.conf" ~/.config/ghostty/local.conf
+  link_config "$DOTFILES_DIR/linux/alacritty/alacritty.toml" ~/.config/alacritty/alacritty.toml
   link_config "$DOTFILES_DIR/linux/voxtype/config.toml" ~/.config/voxtype/config.toml
   link_config "$DOTFILES_DIR/linux/walker/config.toml" ~/.config/walker/config.toml
 
