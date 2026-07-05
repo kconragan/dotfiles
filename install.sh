@@ -99,6 +99,84 @@ Linux)
   echo " - Setting up herdr..."
   install_if_missing herdr "curl -fsSL https://herdr.dev/install.sh | sh"
   link_config "$DOTFILES_DIR/linux/herdr/config.toml" ~/.config/herdr/config.toml
+
+  echo " - Setting up VPN controls..."
+  mkdir -p ~/bin
+  link_config "$DOTFILES_DIR/linux/bin/vpn_status.sh" ~/bin/vpn_status.sh
+  link_config "$DOTFILES_DIR/linux/bin/vpn_toggle.sh" ~/bin/vpn_toggle.sh
+  link_config "$DOTFILES_DIR/linux/bin/vpn_switch.sh" ~/bin/vpn_switch.sh
+  chmod +x "$DOTFILES_DIR/linux/bin/vpn_status.sh" \
+           "$DOTFILES_DIR/linux/bin/vpn_toggle.sh" \
+           "$DOTFILES_DIR/linux/bin/vpn_switch.sh"
+
+  echo " - Disabling nm-applet (waybar handles network)..."
+  link_config "$DOTFILES_DIR/linux/autostart/nm-applet.desktop" ~/.config/autostart/nm-applet.desktop
+
+  echo " - Configuring waybar VPN module..."
+  WCONF=~/.config/waybar/config.jsonc
+  WCSS=~/.config/waybar/style.css
+  if [ -f "$WCONF" ] && ! grep -q '"custom/vpn"' "$WCONF"; then
+    python3 - "$WCONF" << 'PYEOF'
+import sys, json, re
+path = sys.argv[1]
+clean = re.sub(r'//[^\n]*', '', open(path).read())
+c = json.loads(clean)
+mr = c['modules-right']
+if 'custom/vpn' not in mr:
+    mr.insert(mr.index('network') + 1, 'custom/vpn')
+if 'interface' not in c.get('network', {}):
+    c['network'] = {'interface': 'wlan0', **c['network']}
+c['custom/vpn'] = {
+    'exec': '~/bin/vpn_status.sh',
+    'return-type': 'json',
+    'interval': 5,
+    'on-click': '~/bin/vpn_toggle.sh',
+    'on-click-right': '~/bin/vpn_switch.sh',
+    'signal': 11
+}
+open(path, 'w').write(json.dumps(c, indent=2) + '\n')
+PYEOF
+  fi
+  if [ -f "$WCSS" ] && ! grep -q '#custom-vpn' "$WCSS"; then
+    cat >> "$WCSS" << 'EOF'
+
+#custom-vpn {
+  min-width: 12px;
+  margin: 0 7.5px;
+}
+
+#custom-vpn.off {
+  color: #727169;
+}
+
+#custom-vpn.fast {
+  color: #98bb6c;
+}
+
+#custom-vpn.p2p {
+  color: #7fb4ca;
+}
+EOF
+  fi
+
+  echo ""
+  echo "   ── ProtonVPN setup (manual) ───────────────────────────────────────"
+  echo "   The waybar VPN module is ready but needs WireGuard profiles imported."
+  echo ""
+  echo "   1. Go to account.proton.me → VPN → Downloads → WireGuard configuration"
+  echo "   2. Download profiles for each server you want (e.g. fast, p2p)"
+  echo "   3. Import each profile:"
+  echo "        nmcli connection import type wireguard file <profile.conf>"
+  echo "   4. Disable autoconnect to prevent VPN activating on boot unexpectedly:"
+  echo "        nmcli connection modify <profile-name> connection.autoconnect no"
+  echo "   5. Rename to match the expected names if needed:"
+  echo "        nmcli connection modify <profile-name> connection.id proton-fast"
+  echo "        nmcli connection modify <profile-name> connection.id proton-p2p"
+  echo ""
+  echo "   Left-click the shield icon in waybar to toggle VPN on/off."
+  echo "   Right-click to switch between proton-fast and proton-p2p."
+  echo "   ────────────────────────────────────────────────────────────────────"
+  echo ""
   ;;
 
 *)
