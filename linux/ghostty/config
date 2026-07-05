@@ -2,9 +2,10 @@
 # GHOSTTY CONFIG (LINUX/OMARCHY)
 #------------------------------------------------------------------
 
+# Omarchy defaults (font, window, cursor, keybinds, performance)
 config-file = ~/.local/share/omarchy/config/ghostty/config
 
-# Use the same theme as macOS (Kanagawa Dragon inspired)
+# Kanagawa Dragon colors (overrides Omarchy's default theme)
 background = #181616
 foreground = #c5c9c5
 selection-background = #2d4f67
@@ -29,14 +30,7 @@ palette = 13=#938aa9
 palette = 14=#7aa89f
 palette = 15=#c5c9c5
 
-# Font configuration (ensure Iosevka Term Nerd Font is installed)
-font-family = "Iosevka Term Nerd Font"
-font-size = 14
+font-family = "Iosevka Nerd Font Mono"
 
-# Slowdown mouse scrolling
-mouse-scroll-multiplier = 0.95
-
-# Launch Zsh by default (safest path on Omarchy)
 command = /usr/bin/zsh
-
 clipboard-paste-protection = false
