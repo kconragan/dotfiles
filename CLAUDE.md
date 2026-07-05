@@ -100,6 +100,29 @@ Writing skills inherit from `voice-of-kai/`. `kai-working-style` is independent 
 
 To add a new skill: create a directory in `common/claude/skills/<skill-name>/` with a `SKILL.md`. Re-run install.sh to symlink it.
 
+## Music Stack (Linux only)
+
+`linux/mpd/mpd.conf` — MPD music daemon. Music lives at `/mnt/unas/media/Music` (NAS mount). Outputs: PipeWire (playback) + FIFO at `/tmp/mpd.fifo` (cava visualizer).
+
+`linux/rmpc/` — rmpc TUI MPD client config and dynamic theme system.
+
+### rmpc Dynamic Theme System
+
+The theme system reacts to album art on every song change:
+
+1. **`base-theme.ron`** — Static neutral base (all rmpc default blues/yellows replaced with white/grey). Intentionally omits `highlighted_item_style`, `current_item_style`, `cava`, `progress_bar`, and `scrollbar` — those are dynamic.
+2. **`theme-switcher/on_song_change.sh`** — Hook triggered by rmpc on song change. Extracts album art → K-means clustering (CIELAB space, k=50) → picks accent color → concatenates dynamic fields onto base theme → hot-reloads via `rmpc remote`.
+
+**Non-obvious gotchas:**
+- Hot-reload command is `rmpc remote set theme <PATH>` — `touch config.ron` does NOT trigger a theme update
+- rmpc field naming is inverted from what you'd expect: `highlighted_item_style` = **currently playing** row (vivid accent), `current_item_style` = **cursor/selected** row (dimmed accent)
+- Color scoring formula: `(hsv_sat × hsv_val) × share^0.3` — cube-root dampening lets small vivid accents beat muted clusters while large dominant hues still win over tiny slivers
+- Force-regenerate theme without waiting for a song change: `RMPC_THEME_FORCE=1 FILE="<path>" bash ~/.config/rmpc/theme-switcher/on_song_change.sh`
+- Logs at `~/.config/rmpc/theme-switcher.log`
+- The `rmpc-theme-gen` binary (`~/.local/bin/rmpc-theme-gen`) is NOT in dotfiles — install separately
+
+**Color roles:** Playing row = full accent. Cursor row, progress bar, scrollbar thumb = accent at 55% brightness. Cava bars = gradient from 40% → 100% → 150% of accent.
+
 ## Git Config
 
 `common/.gitconfig` sets `pull.rebase = true` and uses `gh auth git-credential` for GitHub/Gist authentication. The install script sets `user.name` and `user.email` at runtime.
