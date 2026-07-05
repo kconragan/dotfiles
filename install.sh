@@ -90,6 +90,7 @@ Linux)
   mkdir -p ~/.config/rmpc/themes
   link_config "$DOTFILES_DIR/linux/rmpc/config.ron" ~/.config/rmpc/config.ron
   link_config "$DOTFILES_DIR/linux/rmpc/base-theme.ron" ~/.config/rmpc/base-theme.ron
+  link_config "$DOTFILES_DIR/linux/rmpc/fallback-theme.ron" ~/.config/rmpc/fallback-theme.ron
   link_config "$DOTFILES_DIR/linux/rmpc/theme-switcher/on_song_change.sh" ~/.config/rmpc/theme-switcher/on_song_change.sh
   chmod +x "$DOTFILES_DIR/linux/rmpc/theme-switcher/on_song_change.sh"
 
@@ -153,6 +154,24 @@ for skill_dir in "$DOTFILES_DIR/common/claude/skills"/*/; do
     ln -sfn "${skill_dir%/}" ~/.claude/skills/"$skill_name"
   fi
 done
+
+if ! command -v rmpc-theme-gen &>/dev/null; then
+  echo " - Installing rmpc-theme-gen from source..."
+  if ! command -v cargo &>/dev/null; then
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path 2>/dev/null || true
+    . "$HOME/.cargo/env" 2>/dev/null || true
+  fi
+  if command -v cargo &>/dev/null; then
+    _tmp=$(mktemp -d)
+    git clone --depth 1 https://github.com/animegolem/RMPC-Auto-Theme.git "$_tmp" 2>/dev/null \
+      && (cd "$_tmp/theme-switcher" && bash build.sh install 2>/dev/null) \
+      || true
+    rm -rf "$_tmp"
+  fi
+  command -v rmpc-theme-gen &>/dev/null \
+    && echo "   - rmpc-theme-gen installed" \
+    || echo "   - rmpc-theme-gen build failed (dynamic themes unavailable)"
+fi
 
 if [ ! -d ~/.tmux/plugins/tpm ]; then
   echo " - Installing Tmux Plugin Manager..."

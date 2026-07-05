@@ -3,7 +3,7 @@
 #![enable(unwrap_variant_newtypes)]
 (
     address: "127.0.0.1:6600",
-    theme: "~/.config/rmpc/themes/current-song.ron",
+    theme: "~/.config/rmpc/fallback-theme.ron",
     on_song_change: ["~/.config/rmpc/theme-switcher/on_song_change.sh"],
     enable_config_hot_reload: true,
     album_art: (
