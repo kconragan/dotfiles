@@ -14,3 +14,4 @@ fi
 [[ -f /usr/share/omarchy-zsh/shell/all ]] && source /usr/share/omarchy-zsh/shell/all
 
 # Add your own exports, aliases, and functions below.
+alias hx="helix"

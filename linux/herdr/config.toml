@@ -1,0 +1,15 @@
+# herdr configuration
+
+[theme]
+name = "catppuccin"
+
+[ui]
+# Don't prompt for a name when creating a new tab
+prompt_new_tab_name = false
+
+[ui.toast]
+delivery = "herdr"
+
+[experimental]
+# Save pane screen history across server restarts (useful for AI sessions)
+pane_history = true
