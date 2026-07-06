@@ -108,6 +108,7 @@ Linux)
   chmod +x "$DOTFILES_DIR/linux/bin/vpn_status.sh" \
            "$DOTFILES_DIR/linux/bin/vpn_toggle.sh" \
            "$DOTFILES_DIR/linux/bin/vpn_switch.sh"
+  sudo install -m 755 "$DOTFILES_DIR/linux/bin/protonvpn-dispatcher" /etc/NetworkManager/dispatcher.d/99-protonvpn
 
   echo " - Disabling nm-applet (waybar handles network)..."
   link_config "$DOTFILES_DIR/linux/autostart/nm-applet.desktop" ~/.config/autostart/nm-applet.desktop
@@ -167,7 +168,8 @@ EOF
   echo "   2. Download profiles for each server you want (e.g. fast, p2p)"
   echo "   3. Import each profile:"
   echo "        nmcli connection import type wireguard file <profile.conf>"
-  echo "   4. Disable autoconnect to prevent VPN activating on boot unexpectedly:"
+  echo "   4. Disable autoconnect (important: prevents VPN auto-connecting on boot"
+  echo "      and racing with the suspend hook on resume):"
   echo "        nmcli connection modify <profile-name> connection.autoconnect no"
   echo "   5. Rename to match the expected names if needed:"
   echo "        nmcli connection modify <profile-name> connection.id proton-fast"
