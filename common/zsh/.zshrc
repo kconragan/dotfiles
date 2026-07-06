@@ -72,40 +72,13 @@ if [ -n "$ZSH_VERSION" ]; then
     # Functions
     # ------------------------------
     whatsmyip() {
-        local green='\033[0;32m'
-        local red='\033[0;31m'
-        local nc='\033[0m'
-        local is_connected=false
-        local active_interface=""
-
-        if command -v wg >/dev/null; then
-            local wg_interface=$(sudo wg show 2>/dev/null | grep 'interface:' | awk '{print $2}')
-            if [[ -n "$wg_interface" ]]; then
-                local handshake_epoch=$(sudo wg show "$wg_interface" latest-handshakes | awk '{print $2}')
-                if [[ -n "$handshake_epoch" && "$handshake_epoch" =~ ^[0-9]+$ ]]; then
-                    local current_epoch=$(date +%s)
-                    if [[ $((current_epoch - handshake_epoch)) -lt 180 ]]; then
-                        is_connected=true
-                        active_interface=$wg_interface
-                    fi
-                fi
-            fi
-        fi
-
-        if [[ "$is_connected" == true ]]; then
-            echo -e "VPN Status: ${green}🟢 Connected${nc} (via ${active_interface})"
-        else
-            echo -e "VPN Status: ${red}🔴 Disconnected${nc}"
-        fi
-
-        if command -v ip >/dev/null; then
-            local lan_interface=$(ip -4 route ls | grep default | grep -Po '(?<=dev )(\S+)' | head -n1)
-            [[ -n "$lan_interface" ]] && echo "Internal IP ($lan_interface): $(ip addr show "$lan_interface" | grep "inet " | awk '{print $2}' | cut -d/ -f1)"
-        fi
-
-        echo -n "External IP ($( [[ "$is_connected" == true ]] && echo "VPN" || echo "ISP" )): "
-        curl -s -4 ifconfig.me && echo ""
+        local wg_iface=$(ip link show type wireguard 2>/dev/null | awk -F: '/^[0-9]/{gsub(/ /,"",$2); print $2}' | head -n1)
+        [[ -n "$wg_iface" ]] && echo "VPN: Connected ($wg_iface)" || echo "VPN: Disconnected"
+        local iface=$(ip -4 route ls | grep default | grep -Po '(?<=dev )(\S+)' | head -n1)
+        [[ -n "$iface" ]] && echo "Internal ($iface): $(ip addr show "$iface" | awk '/inet /{print $2}' | cut -d/ -f1)"
+        echo "External: $(curl -s -4 ifconfig.me)"
     }
+    alias myip=whatsmyip
 
     # ------------------------------
     # Search Aliases (rg, fd, fzf)
