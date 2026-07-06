@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# NM dispatcher: tear down ProtonVPN before suspend so WireGuard routes
+# don't outlive the tunnel and block traffic on resume.
+
+case "$2" in
+  pre-sleep)
+    nmcli connection down proton-fast 2>/dev/null || true
+    nmcli connection down proton-p2p 2>/dev/null || true
+    ;;
+esac
