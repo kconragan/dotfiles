@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ACTIVE=$(nmcli -t -f name,type connection show --active | grep ':wireguard' | grep '^proton-' | cut -d: -f1)
+ACTIVE=$(ip link show type wireguard 2>/dev/null | awk -F: '/^[0-9]/{gsub(/ /,"",$2); print $2}' | head -n1)
 
 if [ -n "$ACTIVE" ]; then
   nmcli connection down "$ACTIVE"
