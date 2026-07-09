@@ -53,11 +53,6 @@ if [ -n "$ZSH_VERSION" ]; then
     alias g="git"
     alias c='clear'
     
-    # VPN Control Aliases
-    alias vpn-up='sudo systemctl start wg-quick@wg-US-CA-813.service'
-    alias vpn-down='sudo systemctl stop wg-quick@wg-US-CA-813.service'
-    alias vpn-status='systemctl status wg-quick@wg-US-CA-813.service'
-
     # Use standard eza aliases if available, otherwise fallback to ls
     if command -v eza >/dev/null; then
         alias ls="eza --icons --oneline --group-directories-first --sort=extension"

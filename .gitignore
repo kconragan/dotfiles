@@ -13,6 +13,8 @@ venv/
 # System artifacts
 .DS_Store
 Thumbs.db
+*~
+*.bak.*
 
 # App-specific caches
 .cache/
