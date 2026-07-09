@@ -174,7 +174,6 @@ if [ -n "$ZSH_VERSION" ]; then
 
     command -v starship >/dev/null && eval "$(starship init zsh)"
 
-    command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init zsh)"
     command -v thefuck >/dev/null && eval $(thefuck --alias)
 
     # ------------------------------

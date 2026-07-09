@@ -9,7 +9,6 @@
 # --- Shell / Terminal ---
 brew "bash"
 brew "fish"
-brew "oh-my-posh"
 brew "reattach-to-user-namespace"
 brew "starship"
 brew "thefuck"
