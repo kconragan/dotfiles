@@ -1,0 +1,45 @@
+# Personal additions present on all Linux machines.
+# Excludes Omarchy's packages (hyprland, waybar, walker, elephant-*, omarchy-*,
+# ghostty, neovim, mako, zsh, starship, etc.) — those are Omarchy's concern.
+#
+# Source: pacman -Qqe | diff against Omarchy baseline
+# Audit: cat ~/.zhistory | awk '{print $1}' | sort | uniq -c | sort -rn | head -50
+
+# Security / Network
+tailscale
+ufw
+ufw-docker
+
+# Development
+docker
+docker-buildx
+docker-compose
+lazydocker
+lazygit
+mise
+luarocks
+ruby
+rust
+llvm
+clang
+tesseract
+tesseract-data-eng
+postgresql-libs
+mariadb-libs
+
+# Apps
+signal-desktop
+obsidian
+chromium
+libreoffice-fresh
+cups
+cups-browsed
+cups-filters
+cups-pdf
+evince
+
+# Utilities
+imagemagick
+inxi
+lsof
+plocate

@@ -1,0 +1,24 @@
+# Packages for primary personal desktop/laptop machines.
+
+# VPN
+proton-vpn-gtk-app
+wireguard-tools
+
+# Music / Audio
+mpd
+easyeffects
+lsp-plugins-lv2
+cava
+
+# Creative / Media
+obs-studio
+kdenlive
+pinta
+xournalpp
+darktable
+discord
+spotify
+
+# Apps
+kdeconnect
+qbittorrent

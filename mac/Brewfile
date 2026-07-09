@@ -1,0 +1,102 @@
+# Brewfile — Mac Pro personal packages.
+#
+# Source: brew leaves (explicit installs only, not auto-deps) + brew list --cask
+# To regenerate candidates: brew leaves && brew list --cask
+# To audit usage: cat ~/.zhistory | awk '{print $1}' | sort | uniq -c | sort -rn | head -50
+# To check if a formula is a dep: brew uses --installed <pkg>
+
+# --- Shell / Terminal ---
+brew "bash"
+brew "fish"
+brew "oh-my-posh"
+brew "starship"
+brew "reattach-to-user-namespace"
+brew "thefuck"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+
+# --- File & Search ---
+brew "ack"
+brew "ast-grep"
+brew "bat"
+brew "eza"
+brew "fastfetch"
+brew "fd"
+brew "fzf"
+brew "glow"
+brew "ripgrep"
+brew "stow"
+brew "tree"
+brew "yazi"
+brew "zoxide"
+
+# --- Development ---
+brew "deno"
+brew "gh"
+brew "git"
+brew "go"
+brew "helix"
+brew "hugo"
+brew "lazygit"
+brew "neovim"
+brew "node"
+brew "openjdk"
+brew "opencode"
+brew "pandoc"
+brew "pipx"
+brew "pyenv"
+brew "python@3.13"
+brew "python@3.14"
+brew "rbenv"
+brew "repomix"
+brew "ruby"
+brew "ruby-build"
+
+# --- AI ---
+brew "gemini-cli"
+
+# --- Media ---
+brew "exiftool"
+brew "ffmpeg"
+brew "imagemagick"
+brew "media-info"
+brew "portaudio"
+brew "yt-dlp"
+
+# --- Network / Security ---
+brew "doggo"
+brew "gnupg"
+brew "syncthing"
+brew "tailscale"
+brew "telnet"
+
+# --- Utilities ---
+brew "jq"
+brew "screenresolution"
+brew "terminal-notifier"
+brew "tlrc"
+brew "tmux"
+brew "tmuxinator"
+brew "tmuxinator-completion"
+brew "wget"
+
+# --- Casks: Apps ---
+cask "claude-code"
+cask "espanso"
+cask "gcloud-cli"
+cask "ghostty"
+cask "google-cloud-sdk"
+cask "hyperwhisper"
+cask "kitty"
+cask "localsend"
+cask "raycast"
+cask "tailscale-app"
+cask "wezterm"
+cask "zed"
+cask "zennotes"
+
+# --- Casks: Fonts ---
+cask "font-aporetic"
+cask "font-iosevka"
+cask "font-meslo-lg-nerd-font"
+cask "font-victor-mono"

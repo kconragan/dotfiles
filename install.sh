@@ -23,12 +23,10 @@ Darwin)
   echo " - Checking for dependencies..."
   install_if_missing git "brew install git"
   install_if_missing nvim "brew install neovim"
-  install_if_missing reattach-to-user-namespace "brew install reattach-to-user-namespace"
-  install_if_missing eza "brew install eza"
-  install_if_missing zoxide "brew install zoxide"
-  install_if_missing fastfetch "brew install fastfetch"
-  install_if_missing zsh-syntax-highlighting "brew install zsh-syntax-highlighting"
   install_if_missing starship "brew install starship"
+
+  echo " - Syncing Homebrew packages..."
+  brew bundle --file "$DOTFILES_DIR/mac/Brewfile" --no-lock
 
   echo " - Configuring git credential helper..."
   if ! git config --global --get credential.https://github.com.helper >/dev/null; then
@@ -48,6 +46,38 @@ Linux)
   install_if_missing nvim "sudo pacman -S neovim --noconfirm"
   install_if_missing starship "sudo pacman -S starship --noconfirm"
   install_if_missing zsh "sudo pacman -S zsh --noconfirm"
+
+  echo " - Detecting CPU and installing microcode..."
+  grep -q GenuineIntel /proc/cpuinfo && sudo pacman -S --needed --noconfirm intel-ucode
+  grep -q AuthenticAMD /proc/cpuinfo  && sudo pacman -S --needed --noconfirm amd-ucode
+
+  PKG_DIR="$DOTFILES_DIR/linux/packages"
+  HOST_FILE="$DOTFILES_DIR/linux/hosts/$(hostname)"
+  read_pkgs() { grep -v '^\s*#' "$1" | grep -v '^\s*$'; }
+
+  echo " - Installing common personal packages (official repos)..."
+  sudo pacman -S --needed --noconfirm $(read_pkgs "$PKG_DIR/common.txt")
+
+  echo " - Installing common personal packages (AUR)..."
+  if command -v yay &>/dev/null; then
+    yay -S --needed --noconfirm $(read_pkgs "$PKG_DIR/common-aur.txt")
+  else
+    echo "   yay not found — skipping AUR packages. Install yay manually and re-run."
+  fi
+
+  if [ -f "$HOST_FILE" ]; then
+    while IFS= read -r role; do
+      [ -z "$role" ] && continue
+      echo " - Installing $role packages..."
+      [ -f "$PKG_DIR/$role.txt" ] && sudo pacman -S --needed --noconfirm $(read_pkgs "$PKG_DIR/$role.txt")
+      if [ -f "$PKG_DIR/$role-aur.txt" ] && command -v yay &>/dev/null; then
+        yay -S --needed --noconfirm $(read_pkgs "$PKG_DIR/$role-aur.txt")
+      fi
+    done < "$HOST_FILE"
+  else
+    echo "   No host role file at $HOST_FILE — skipping role packages."
+    echo "   Create it with one role per line: workstation, server"
+  fi
 
   if [ "$(getent passwd "$(whoami)" | cut -d: -f7)" != "/usr/bin/zsh" ]; then
     echo " - Setting default shell to zsh..."
@@ -76,19 +106,16 @@ Linux)
   done
 
   echo " - Setting up Helix..."
-  install_if_missing helix "sudo pacman -S helix --noconfirm"
   omarchy-install-helix 2>/dev/null || true
   link_config "$DOTFILES_DIR/linux/helix/config.toml" ~/.config/helix/config.toml
   [ ! -f ~/.config/omarchy/current/theme/helix.toml ] && omarchy-theme-set-templates 2>/dev/null || true
 
   echo " - Setting up mpd..."
-  install_if_missing mpd "sudo pacman -S mpd --noconfirm"
   mkdir -p ~/.local/share/mpd/playlists ~/Music
   link_config "$DOTFILES_DIR/linux/mpd/mpd.conf" ~/.config/mpd/mpd.conf
   systemctl --user enable --now mpd 2>/dev/null || true
 
   echo " - Setting up rmpc..."
-  install_if_missing rmpc "yay -S rmpc --noconfirm"
   mkdir -p ~/.config/rmpc/themes
   link_config "$DOTFILES_DIR/linux/rmpc/config.ron" ~/.config/rmpc/config.ron
   link_config "$DOTFILES_DIR/linux/rmpc/base-theme.ron" ~/.config/rmpc/base-theme.ron
@@ -97,7 +124,6 @@ Linux)
   chmod +x "$DOTFILES_DIR/linux/rmpc/theme-switcher/on_song_change.sh"
 
   echo " - Setting up herdr..."
-  install_if_missing herdr "curl -fsSL https://herdr.dev/install.sh | sh"
   link_config "$DOTFILES_DIR/linux/herdr/config.toml" ~/.config/herdr/config.toml
 
   echo " - Setting up VPN controls..."

@@ -1,0 +1,22 @@
+# AUR packages for primary personal desktop/laptop machines.
+
+# Password
+1password
+
+# Music / Ripping
+rmpc
+cliamp
+dsf2flac-git
+sacd-extract
+
+# Screen Recording
+wl-screenrec-git
+
+# Apps
+backslash
+herdr
+libation
+soulseekqt
+voxtype
+figma-linux-next
+ghostwriter

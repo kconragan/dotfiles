@@ -1,0 +1,26 @@
+# Packages for home lab / media server machines.
+
+# Media Server Stack
+jellyfin-server
+jellyfin-web
+navidrome
+komga
+
+# Network / File Sharing
+samba
+cifs-utils
+rsync
+
+# Server Tools
+cronie
+ethtool
+iotop
+
+# Hardware (Intel GPU transcoding — remove if machine uses AMD/Nvidia)
+intel-media-driver
+vpl-gpu-rt
+v4l2loopback-dkms
+
+# Peripherals (Logitech, QMK keyboards — remove if not present)
+solaar
+qmk

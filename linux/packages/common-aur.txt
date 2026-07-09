@@ -1,0 +1,19 @@
+# AUR packages present on all Linux machines.
+
+# AI / Dev Tools
+claude-code
+opencode
+gemini-cli
+
+# Browsers
+zen-browser-bin
+
+# Apps
+aether
+bluetui
+impala
+tobi-try
+typora
+tzupdate
+usage
+wiremix

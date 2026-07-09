@@ -1,0 +1,9 @@
+# AUR packages for home lab / media server machines.
+
+feishin-git
+grimblast-git
+mkchromecast-git
+gpth-bin
+subsurface-appimage
+tmux-sessionizer
+yayfzf
