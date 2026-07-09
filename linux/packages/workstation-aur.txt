@@ -14,7 +14,6 @@ wl-screenrec-git
 
 # Apps
 backslash
-herdr
 libation
 soulseekqt
 voxtype

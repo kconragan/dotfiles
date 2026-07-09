@@ -1,5 +1,8 @@
 # AUR packages present on all Linux machines.
 
+# Shell / Workflow
+herdr
+
 # AI / Dev Tools
 claude-code
 opencode

@@ -28,6 +28,11 @@ Darwin)
   echo " - Syncing Homebrew packages..."
   brew bundle --file "$DOTFILES_DIR/mac/Brewfile" --no-lock
 
+  echo " - Installing codex CLI..."
+  if ! command -v codex &>/dev/null; then
+    npm install -g @openai/codex
+  fi
+
   echo " - Configuring git credential helper..."
   if ! git config --global --get credential.https://github.com.helper >/dev/null; then
     git config --global credential.https://github.com.helper "osxkeychain"

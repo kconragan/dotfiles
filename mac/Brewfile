@@ -81,6 +81,7 @@ brew "wget"
 
 # --- Casks: Apps ---
 cask "claude-code"
+cask "obsidian"
 cask "espanso"
 cask "gcloud-cli"
 cask "ghostty"
